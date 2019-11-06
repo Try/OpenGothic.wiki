@@ -1,4 +1,3 @@
-## Daedalus scripts
 Daedalus is script language, made for original gothic game. OpenGothic uses VM from ZenLib library and implements most of game-engine script api.
 
 ### legend
