@@ -22,6 +22,11 @@
     <img src="https://raw.githubusercontent.com/wiki/Try/OpenGothic/screens/1.0.198/3.png" width="256">
   </a>
 </p>
+<div align="center">
+  <a href="https://github.com/Try/OpenGothic/wiki/Gallery">
+    <p>More screenshoots in gallery</p>
+  </a>
+</div>
 
 ### How to run
 From command line, run `Gothic2Notr.exe -g "C:\Program Files (x86)\Path\To\Gothic II"`
