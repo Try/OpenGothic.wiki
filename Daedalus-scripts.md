@@ -948,8 +948,14 @@ Mdl_ApplyOverlayMdsTimed(self,"HUMANS_SPRINT.MDS",120000); // SchnellerHering po
   Set margins for 'page' of document  
   If page is -1, then margins is going to be applyed to the document itself  
 
-* ![!](ni.png) `func void Doc_SetFont(var int document, var int page, var string font)`  
-  Not implemented.
+* `func void Doc_SetFont(var int document, var int page, var string font)`  
+  Set font for 'page' of document  
+  If page is -1, then font is going to be applyed to the document itself. Example:
+```c++
+var int nDocID;
+nDocID = Doc_Create();
+Doc_SetFont(nDocID, 0, FONT_Book);
+```
 
 * ![!](ni.png) `func void Doc_SetLevel(var int document, var string level)`  
   Not implemented.
