@@ -140,8 +140,10 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 * ![#](nu.png) `func int Npc_IsWayBlocked(var C_Npc self)`  
   Not implemented. Seems to be unused in original game.
 
-* ![!](ni.png) `func C_Item Npc_GetInvItem(var C_Npc npc, var int itemInstance)`  
-  Not implemented.
+* `func C_Item Npc_GetInvItem(var C_Npc npc, var int itemInstance)`  
+  if item with id `itemInstance` exists in inventory of `npc` then:
+    returns the item and assign global variable `item` to it.
+  Otherwise - `item` set to invalid reference.
 
 * `func int Npc_HasItems(var C_Npc npc, var int itemInstance)`  
   Return count of items with class 'itemInstance' in 'npc' inventory.
