@@ -403,9 +403,9 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 ---|---|---|---
 | PERC_ASSESSPLAYER | player is near | Done | 1
 | PERC_ASSESSENEMY | enemy is near | Done | 2
-| PERC_ASSESSFIGHTER | ? | Not implemented | 3
-| PERC_ASSESSBODY | ? | Not implemented | 4
-| PERC_ASSESSITEM | ? | Not implemented | 5
+| PERC_ASSESSFIGHTER | ? | deprecated | 3
+| PERC_ASSESSBODY | dead body is near | Not implemented | 4
+| PERC_ASSESSITEM | item is near | deprecated | 5
 | PERC_ASSESSMURDER | other was killed | Done | 6
 | PERC_ASSESSDEFEAT | npc fall in unconscious | Done | 7
 | PERC_ASSESSDAMAGE | 'npc' receive damage | Done | 8
