@@ -656,9 +656,8 @@ Example:
 * `func void AI_RemoveWeapon(var C_Npc npc)`  
   'npc' removes any active weapon.  
 
-* ![!](ni.png) `func void AI_DrawWeapon(var C_Npc npc)`  
+* `func void AI_DrawWeapon(var C_Npc npc)`  
   'npc' draws any weapon  
-  Not implemented.  
 
 * `func void AI_ReadyMeleeWeapon(var C_Npc npc)`  
   'npc' draws melee weapon.
