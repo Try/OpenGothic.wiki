@@ -958,11 +958,13 @@ nDocID = Doc_Create();
 Doc_SetFont(nDocID, 0, FONT_Book);
 ```
 
-* ![!](ni.png) `func void Doc_SetLevel(var int document, var string level)`  
-  Not implemented.
+* `func void Doc_SetLevel(var int document, var string level)`  
+  Provide a world-file name as a hint to engine.  
+  Engine uses this information decide show or not player position on the map.  
 
-* ![!](ni.png) `func void Doc_SetLevelCoords(var int document, var int left, var int top, var int right, var int bottom)`  
-  Not implemented.
+* `func void Doc_SetLevelCoords(var int document, var int left, var int top, var int right, var int bottom)`  
+  Provide a world size bounds as a hint to engine.  
+  Engine uses this information to display player position on the map.  
 
 * `func void Doc_PrintLine(var int document, var int page, var string text)`  
   Append single line 'text' block to 'page' of the 'document'  
