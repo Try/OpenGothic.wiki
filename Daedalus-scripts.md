@@ -815,8 +815,8 @@ AI_OutputSVM(self,self,"$SMALLTALK01");
 * `func int Wld_IsMobAvailable(var C_Npc npc, var string schemeName)`  
   Checks if MOBSI object is available, in 10 meters around npc. Returns TRUE, if MOBSI has a free slot or npc already connected to this MOBSI.  
 
-* ![!](ni.png) `func int Wld_GetMobState(var C_Npc self,var string schemeName)`  
-  Not implemented.
+* `func int Wld_GetMobState(var C_Npc self,var string schemeName)`  
+  Return current state-id of mob, detected by `npc`.  
 
 * `func int Wld_IsFPAvailable(var C_Npc npc,var string fpName)`  
   Returns TRUE, if nearest to 'npc' free point, with name 'fpName' is available.  
