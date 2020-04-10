@@ -92,8 +92,9 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 * `func C_Item Npc_GetReadiedWeapon(var C_Npc npc)`  
   Returns current active weapon(sword for FMODE_MELEE, bow for FMODE_FAR, etc)
 
-* ![!](ni.png) `func bool Npc_IsDrawingWeapon(var C_Npc npc)`  
-  Not implemented.
+* `func bool Npc_IsDrawingWeapon(var C_Npc npc)`  
+  Note: partial implementation
+  Returns currently drawing weapon(sword for FMODE_MELEE, bow for FMODE_FAR, etc)
 
 * ![#](nu.png) `func int Npc_HasReadiedWeapon(var C_Npc npc)`  
   Returns TRUE, if npc has any weapon in hands  
