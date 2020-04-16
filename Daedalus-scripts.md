@@ -588,7 +588,7 @@ Example:
 * ![!](ni.png) `func void AI_UseItemToState(var C_Npc npc,var int itemInstance,var int state)`  
   Not implemented.
 
-* `func void AI_UseMob(var C_Npc npc,var string schemeName,var int targetState)`  
+* `func int AI_UseMob(var C_Npc npc,var string schemeName,var int targetState)`  
   'npc' stats using MOBSIS with scheme 'schemeName', if MOBSIS is not busy.
 
 * `func void AI_SetWalkmode(var C_Npc npc,var int mode)`  
