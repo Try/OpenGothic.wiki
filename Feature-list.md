@@ -1,0 +1,103 @@
+### General
+ - [x] Walk
+   - [x] Walk(on ground)
+   - [x] Walk(in water)
+   - [x] Run
+   - [x] Sneak
+   - [x] Slide off cliff
+ - Jump 
+   - [x] Jump forward 
+   - [ ] Jump(pull-up) - partial
+ - Swimming 
+   - [x] Swimming on top of water
+   - [ ] Diving
+  - [x] Physic
+  - [x] Loot
+    - [x] Pick an object - partial(no animation)
+    - [x] Chest 
+    - [x] Ransack a body
+  - [ ] Object ownership/theft reaction 
+  - [x] Dialogs
+    - [x] Dialog script
+    - [x] Trading (Gothic2)
+    - [ ] Trading (Gothic1)
+  - [x] Battle
+    - [x] Hit box - partial(same bbox for everyone)
+    - [x] Damage calculation
+      - [x] Gothic2
+      - [ ] Gothic1
+    - [x] Melee combat
+    - [x] Range
+    - [ ] Magic - Partial (only some of spells working)
+  - Spells
+    - [x] Instant spells
+    - [ ] Mana invest spells
+    - [ ] Transformation
+    - [ ] Summon
+    - [ ] Area of effect
+  - Visual
+    - [x] Body animation 
+    - [ ] Head/Morph animation
+    - [x] Shadows
+    - [x] Mob-use animations(seat/cook/sleep)
+    - [x] Particles
+      - [ ] Decals
+      - [x] Background particles
+      - [x] Imposters
+      - [ ] C_Npc::effect
+      - [ ] Texture animation
+      - [ ] Trailing effect
+  - [x] UI
+    - [x] Inventory
+    - [ ] Game menu/menu script
+      - [x] Display - done, except scrollbars
+      - [ ] Modification 
+    - [x] Character info screen
+    - [ ] Quest log - Not Implemented
+  - [ ] Marvin
+    - [x] F8
+    - [ ] Marvin commands
+  - [x] Sound
+    - [x] animation sfx/gfx
+    - [x] sound blockers
+    - [x] music - in progress
+  - Save-game
+    - [x] Preview image
+    - [x] Npc state
+    - [x] Mobsi state
+    - [x] Script state
+    - [ ] Trigger state
+    - [ ] Projectiles state
+  - [ ] Cinematic 
+
+### Spells in detail
+- [x] Fire Arrow
+- [x] Small Lightning
+- [ ] Create Goblin Skeleton 
+- [ ] Light 
+- [x] Heal Light Wounds
+- [x] Fireball
+- [x] Ice Arrow
+- [ ] Summon Wolf
+- [ ] Wind Fist
+- [x] Sleep 
+- [x] Heal medium wounds
+- [ ] Small Fire Storm
+- [ ] Fear 
+- [ ] Ice Block ([issues/50](https://github.com/Try/OpenGothic/issues/50))
+- [ ] Create Skeleton
+- [ ] Ball Lightning
+- [ ] Large Fireball
+- [x] Lightning 
+- [ ] Awaken Golem 
+- [ ] Destroy Undead 
+- [ ] Ice Wave
+- [ ] Large Fire Storm 
+- [ ] Summon Demon 
+- [x] Heal Heavy Wounds 
+- [ ] Rain of Fire 
+- [x] Breath of Death
+- [ ] Wave of Death
+- [ ] Army of Darkness 
+- [x] Shrink Monster
+- [x] Holy Arrow 
