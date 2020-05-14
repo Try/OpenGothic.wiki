@@ -92,8 +92,9 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 * `func C_Item Npc_GetReadiedWeapon(var C_Npc npc)`  
   Returns current active weapon(sword for FMODE_MELEE, bow for FMODE_FAR, etc)
 
-* ![!](ni.png) `func bool Npc_IsDrawingWeapon(var C_Npc npc)`  
-  Not implemented.
+* `func bool Npc_IsDrawingWeapon(var C_Npc npc)`  
+  Note: partial implementation
+  Returns currently drawing weapon(sword for FMODE_MELEE, bow for FMODE_FAR, etc)
 
 * ![#](nu.png) `func int Npc_HasReadiedWeapon(var C_Npc npc)`  
   Returns TRUE, if npc has any weapon in hands  
@@ -404,7 +405,7 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 | PERC_ASSESSPLAYER | player is near | Done | 1
 | PERC_ASSESSENEMY | enemy is near | Done | 2
 | PERC_ASSESSFIGHTER | ? | deprecated | 3
-| PERC_ASSESSBODY | dead body is near | Not implemented | 4
+| PERC_ASSESSBODY | dead body is near | Done  | 4
 | PERC_ASSESSITEM | item is near | deprecated | 5
 | PERC_ASSESSMURDER | other was killed | Done | 6
 | PERC_ASSESSDEFEAT | npc fall in unconscious | Done | 7
@@ -422,7 +423,7 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 | PERC_ASSESSTALK | player want's to start dialog | Done | 19
 | PERC_ASSESSGIVENITEM | ? | Not implemented | 20
 | PERC_ASSESSFAKEGUILD | ? | Not implemented | 21
-| PERC_MOVEMOB | ? | Not implemented | 22
+| PERC_MOVEMOB | npc collides with MOBSI | Partial | 22
 | PERC_MOVENPC | ? | Not implemented | 23
 | PERC_DRAWWEAPON | ? | Not implemented | 24
 | PERC_OBSERVESUSPECT | ? | Not implemented | 25
@@ -587,7 +588,7 @@ Example:
 * ![!](ni.png) `func void AI_UseItemToState(var C_Npc npc,var int itemInstance,var int state)`  
   Not implemented.
 
-* `func void AI_UseMob(var C_Npc npc,var string schemeName,var int targetState)`  
+* `func int AI_UseMob(var C_Npc npc,var string schemeName,var int targetState)`  
   'npc' stats using MOBSIS with scheme 'schemeName', if MOBSIS is not busy.
 
 * `func void AI_SetWalkmode(var C_Npc npc,var int mode)`  
@@ -656,9 +657,8 @@ Example:
 * `func void AI_RemoveWeapon(var C_Npc npc)`  
   'npc' removes any active weapon.  
 
-* ![!](ni.png) `func void AI_DrawWeapon(var C_Npc npc)`  
+* `func void AI_DrawWeapon(var C_Npc npc)`  
   'npc' draws any weapon  
-  Not implemented.  
 
 * `func void AI_ReadyMeleeWeapon(var C_Npc npc)`  
   'npc' draws melee weapon.
@@ -816,8 +816,8 @@ AI_OutputSVM(self,self,"$SMALLTALK01");
 * `func int Wld_IsMobAvailable(var C_Npc npc, var string schemeName)`  
   Checks if MOBSI object is available, in 10 meters around npc. Returns TRUE, if MOBSI has a free slot or npc already connected to this MOBSI.  
 
-* ![!](ni.png) `func int Wld_GetMobState(var C_Npc self,var string schemeName)`  
-  Not implemented.
+* `func int Wld_GetMobState(var C_Npc self,var string schemeName)`  
+  Return current state-id of mob, detected by `npc`.  
 
 * `func int Wld_IsFPAvailable(var C_Npc npc,var string fpName)`  
   Returns TRUE, if nearest to 'npc' free point, with name 'fpName' is available.  
@@ -959,11 +959,13 @@ nDocID = Doc_Create();
 Doc_SetFont(nDocID, 0, FONT_Book);
 ```
 
-* ![!](ni.png) `func void Doc_SetLevel(var int document, var string level)`  
-  Not implemented.
+* `func void Doc_SetLevel(var int document, var string level)`  
+  Provide a world-file name as a hint to engine.  
+  Engine uses this information decide show or not player position on the map.  
 
-* ![!](ni.png) `func void Doc_SetLevelCoords(var int document, var int left, var int top, var int right, var int bottom)`  
-  Not implemented.
+* `func void Doc_SetLevelCoords(var int document, var int left, var int top, var int right, var int bottom)`  
+  Provide a world size bounds as a hint to engine.  
+  Engine uses this information to display player position on the map.  
 
 * `func void Doc_PrintLine(var int document, var int page, var string text)`  
   Append single line 'text' block to 'page' of the 'document'  
