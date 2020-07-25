@@ -31,9 +31,9 @@
     - [ ] Magic - Partial (only some of spells working)
   - Spells
     - [x] Instant spells
-    - [ ] Mana invest spells
+    - [ ] Mana invest spells (partial)
     - [ ] Transformation
-    - [ ] Summon
+    - [x] Summon
     - [ ] Area of effect
   - Visual
     - [x] Body animation 
@@ -41,11 +41,11 @@
     - [x] Shadows
     - [x] Mob-use animations(seat/cook/sleep)
     - [x] Particles
-      - [ ] Decals
+      - [x] Decals
       - [x] Background particles
       - [x] Imposters
       - [ ] C_Npc::effect
-      - [ ] Texture animation
+      - [x] Texture animation
       - [ ] Trailing effect
   - [x] UI
     - [x] Inventory
@@ -66,38 +66,38 @@
     - [x] Npc state
     - [x] Mobsi state
     - [x] Script state
-    - [ ] Trigger state
+    - [x] Trigger state
     - [ ] Projectiles state
   - [ ] Cinematic 
 
 ### Spells in detail
 - [x] Fire Arrow
 - [x] Small Lightning
-- [ ] Create Goblin Skeleton 
+- [x] Create Goblin Skeleton 
 - [ ] Light 
 - [x] Heal Light Wounds
 - [x] Fireball
 - [x] Ice Arrow
-- [ ] Summon Wolf
+- [x] Summon Wolf
 - [ ] Wind Fist
 - [x] Sleep 
 - [x] Heal medium wounds
 - [ ] Small Fire Storm
 - [ ] Fear 
 - [ ] Ice Block ([issues/50](https://github.com/Try/OpenGothic/issues/50))
-- [ ] Create Skeleton
+- [x] Create Skeleton
 - [ ] Ball Lightning
 - [ ] Large Fireball
 - [x] Lightning 
-- [ ] Awaken Golem 
-- [ ] Destroy Undead 
+- [x] Awaken Golem 
+- [x] Destroy Undead 
 - [ ] Ice Wave
 - [ ] Large Fire Storm 
-- [ ] Summon Demon 
+- [x] Summon Demon 
 - [x] Heal Heavy Wounds 
 - [ ] Rain of Fire 
 - [x] Breath of Death
 - [ ] Wave of Death
-- [ ] Army of Darkness 
+- [x] Army of Darkness 
 - [x] Shrink Monster
 - [x] Holy Arrow 
