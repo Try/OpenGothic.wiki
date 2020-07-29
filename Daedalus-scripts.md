@@ -885,8 +885,8 @@ AI_OutputSVM(self,self,"$SMALLTALK01");
 * ![!](ni.png) `func int Wld_GetFormerPlayerPortalGuild()`  
   Not implemented.
 
-* ![!](ni.png) `func void Wld_SpawnNpcRange(var C_Npc npc, var int clsId, var int count, var int lifetime)`  
-  Not implemented.
+* `func void Wld_SpawnNpcRange(var C_Npc npc, var int clsId, var int count, var int lifetime)`  
+  Spawn `count` npc of certain type, around `npc`.
 
 * ![!](ni.png) `func bool Wld_IsRaining()`  
   Not implemented.
