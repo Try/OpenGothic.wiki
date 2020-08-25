@@ -1011,13 +1011,13 @@ Doc_SetFont(nDocID, 0, FONT_Book);
 * `func void ExitSession()`  
   Shutdown game session
 
-* ![!](ni.png) `func int PlayVideo(var string filename)`  
-  Returns FALSE, if video not played  
-  Empty implementation.
+* `func int PlayVideo(var string filename)`  
+  Returns FALSE, if video not played
+  Note: opengothic returns always 1
 
 * ![!](ni.png) `func int PlayVideoEx(var string filename, var int screenBlend, var int exitSession)`  
   Returns FALSE, if video not played.  
-  Not implemented.
+  implemented as PlayVideo
 
 * ![#](nu.png) `func void SetPercentDone(var int percentDone)`  
   Loading progress bar handled by OpenGothic implementation.  
