@@ -586,7 +586,7 @@ Example:
   use item of class 'itemInstance'. Nop, if 'npc' doesn't have any of 'itemInstance' items.
 
 * `func void AI_UseItemToState(var C_Npc npc,var int itemInstance,var int state)`  
-  Use item with extended animation chain: 
+  Use item with extended animation chain. Example:  
   `AI_UseItemToState(self,ItLsTorchFirespit,5)` produces sequence of animations:  
   `T_FIRESPIT_STAND_2_S0 -> T_FIRESPIT_S0_2_S1 -> S_FIRESPIT_S1 -> T_FIRESPIT_S1_2_S2 -> S_FIRESPIT_S2 -> T_FIRESPIT_S2_2_S3 -> S_FIRESPIT_S3 -> T_FIRESPIT_S3_2_S4 -> T_FIRESPIT_S4_2_STAND`
 
