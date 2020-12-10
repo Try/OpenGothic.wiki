@@ -379,8 +379,8 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 | SPELL_NEUTRAL | Neutral spell | 1
 | SPELL_BAD | Bad/Aggressive spell | 2
 
-* ![!](ni.png) `func int Npc_SetActiveSpellInfo(var C_Npc npc, var int i1)`  
-  Not implemented.
+* `func int Npc_SetActiveSpellInfo(var C_Npc npc, var int i1)`  
+  Set extra information related to spell. Used only for transform spells: `Npc_SetActiveSpellInfo(self, DragonSnapper)`
 
 * ![#](nu.png) `func int Npc_GetActiveSpellLevel(var C_Npc npc)`  
   Not implemented.
@@ -585,8 +585,10 @@ Example:
 * `func void AI_UseItem(var C_Npc npc,var int itemInstance)`  
   use item of class 'itemInstance'. Nop, if 'npc' doesn't have any of 'itemInstance' items.
 
-* ![!](ni.png) `func void AI_UseItemToState(var C_Npc npc,var int itemInstance,var int state)`  
-  Not implemented.
+* `func void AI_UseItemToState(var C_Npc npc,var int itemInstance,var int state)`  
+  Use item with extended animation chain: 
+  `AI_UseItemToState(self,ItLsTorchFirespit,5)` produces sequence of animations:  
+  `T_FIRESPIT_STAND_2_S0 -> T_FIRESPIT_S0_2_S1 -> S_FIRESPIT_S1 -> T_FIRESPIT_S1_2_S2 -> S_FIRESPIT_S2 -> T_FIRESPIT_S2_2_S3 -> S_FIRESPIT_S3 -> T_FIRESPIT_S3_2_S4 -> T_FIRESPIT_S4_2_STAND`
 
 * `func int AI_UseMob(var C_Npc npc,var string schemeName,var int targetState)`  
   'npc' stats using MOBSIS with scheme 'schemeName', if MOBSIS is not busy.
