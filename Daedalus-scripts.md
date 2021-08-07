@@ -271,17 +271,17 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 * `func int Npc_GetHeightToNpc(var C_Npc npc1, var C_Npc npc2)`  
   Return distance by Y axis from 'npc1' to 'npc2' in santimeters.
 
-* ![!](ni.png) `func int Npc_GetHeightToItem(var C_Npc npc1, var C_Item itm)`  
+* `func int Npc_GetHeightToItem(var C_Npc npc1, var C_Item itm)`  
   Return distance by Y axis from 'npc1' to 'itm' in santimeters.
 
 * `func int Npc_GetDistToWP(var C_Npc npc, var string wpName)`  
   Return distance from 'npc' to waypoint with name 'wpName'.
 
-* ![!](ni.png) `func int Npc_GetDistToItem(var C_Npc npc, var C_Item item)`  
+* `func int Npc_GetDistToItem(var C_Npc npc, var C_Item item)`  
   Return distance from 'npc' to item 'item'.  
   Not implemented.
 
-* ![!](ni.png) `func int Npc_GetDistToPlayer(var C_Npc npc)`  
+* `func int Npc_GetDistToPlayer(var C_Npc npc)`  
   Not implemented.
 
 * `func int Npc_SetTrueGuild(var C_Npc npc, var int guildId)`  
@@ -327,7 +327,7 @@ Daedalus is script language, made for original gothic game. OpenGothic uses VM f
 * `func int Npc_WasInState(var C_Npc npc, var func state_fn)`  
   Return TRUE, if previous state of 'npc' is equal to 'state_fn'
 
-* ![!](ni.png) `func int Npc_IsInRoutine(var C_Npc npc, var func state_fn)`  
+* `func int Npc_IsInRoutine(var C_Npc npc, var func state_fn)`  
   Return TRUE, if current routine of 'npc' is equal to 'state_fn'.  
   Seem to be used only in test-scripts.  
   Not implemented.
@@ -474,7 +474,7 @@ Npc_SendPassivePerc(self,PERC_ASSESSFIGHTSOUND,self,other); // calls PERC_ASSESS
   Returns TRUE, if 'item' is visible from 'npc' point of view.  
   Not implemented.
 
-* ![!](ni.png) `func int Npc_CanSeeSource(var C_Npc npc)`  
+* `func int Npc_CanSeeSource(var C_Npc npc)`  
   Returns TRUE, if source of sound is visible from 'npc' point of view.  
   Not implemented.
 
@@ -566,17 +566,17 @@ Example:
 * `func void AI_StopLookAt(var C_Npc npc)`  
   'npc' stops looking to npc/point
 
-* ![!](ni.png) `func void AI_PointAt(var C_Npc npc,var string name)`  
+* `func void AI_PointAt(var C_Npc npc,var string name)`  
   plays a specific animation of pointing to something(Jorgen use it to show where Pedro did go)
   Not implemented.
 
-* ![!](ni.png) `func void AI_PointAtNpc(var C_Npc npc,var C_Npc other)`  
+* `func void AI_PointAtNpc(var C_Npc npc,var C_Npc other)`  
   Not implemented.
 
 * ![#](nu.png) `func void AI_StopPointAt(var C_Npc npc)`  
   Not implemented.
 
-* ![!](ni.png) `func void AI_TakeItem(var C_Npc npc, var C_Item item)`  
+* `func void AI_TakeItem(var C_Npc npc, var C_Item item)`  
   Not implemented.
 
 * ![#](nu.png) `func void AI_DropItem(var C_Npc npc, var int itemid)`  
@@ -620,7 +620,7 @@ Example:
 * `func void AI_GotoNpc(var C_Npc npc,var C_Npc other)`  
   'npc' stats walk to 'other'.
 
-* ![!](ni.png) `func void AI_GotoItem(var C_Npc npc,var C_Item item)`  
+* `func void AI_GotoItem(var C_Npc npc,var C_Item item)`  
   'npc' stats walk to 'item'.  
   Not implemented.
 
@@ -776,7 +776,7 @@ AI_OutputSVM(self,self,"$SMALLTALK01");
 * ![#](nu.png) `func void AI_PlayCutscene(var C_Npc npc, var string csName)`  
   Not implemented.
   
-* ![!](ni.png) `func AI_StopFx(var C_Npc npc, var string csName)`  
+* `func AI_StopFx(var C_Npc npc, var string csName)`  
   Not implemented.
 
 ### inventory api
@@ -851,7 +851,7 @@ AI_OutputSVM(self,self,"$SMALLTALK01");
 * ![#](nu.png) `func void Wld_SetObjectRoutine(var int hour1, var int min1, var string objName, var int state)`  
   Not implemented.
 
-* ![!](ni.png) `func void Wld_SetMobRoutine(var int hour1, var int min1, var strnig objName, var int state)`  
+* `func void Wld_SetMobRoutine(var int hour1, var int min1, var strnig objName, var int state)`  
   Not implemented.
 
 * `func int Wld_DetectNpc(var C_Npc npc, var int instance, var func aiState, var int guild)`  
@@ -864,8 +864,8 @@ AI_OutputSVM(self,self,"$SMALLTALK01");
 * `func int Wld_DetectNpcEx(var C_Npc npc, var int npcInstance, var func aiState, var int guild, var int detectPlayer)`  
   Same as Wld_DetectNpc, but excludes player from search, if `detectPlayer`!=TRUE.  
 
-* ![!](ni.png) `func int Wld_DetectItem(var C_Npc npc, var int flags)`  
-  Not implemented.
+* `func int Wld_DetectItem(var C_Npc npc, var int flags)`  
+  Returns TRUE, if item described by flags can be found nearby npc 
 
 * `func void Wld_AssignRoomToGuild(var string room, var int guild)`  
   assigns a new 'guildId' to room, specified by 'room'
@@ -884,8 +884,8 @@ AI_OutputSVM(self,self,"$SMALLTALK01");
 * ![#](nu.png) `func C_Npc Wld_GetFormerPlayerPortalOwner()`  
   Not implemented.
 
-* ![!](ni.png) `func int Wld_GetFormerPlayerPortalGuild()`  
-  Not implemented.
+* `func int Wld_GetFormerPlayerPortalGuild()`  
+  Return guild of portal from where player come from.
 
 * `func void Wld_SpawnNpcRange(var C_Npc npc, var int clsId, var int count, var int lifetime)`  
   Spawn `count` npc of certain type, around `npc`.
@@ -1038,7 +1038,7 @@ Doc_SetFont(nDocID, 0, FONT_Book);
 * `func void Snd_Play(var string scheme)`  
   Emit a global sound described by sound scheme(C_SFX) with name `scheme`.
 
-* ![!](ni.png) `func void Snd_Play3D(var C_Npc npc, var string scheme)`  
+* `func void Snd_Play3D(var C_Npc npc, var string scheme)`  
   Emit a sound described by sound scheme(C_SFX) with name `scheme`.  
   Sound positioning in world is going to be attached to `npc` position.
 
