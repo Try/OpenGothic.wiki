@@ -1,10 +1,11 @@
+
 + [x] [zCVob](#zCVob)
     + [x] [zCVobLevelCompo](#zCVobLevelCompo)
     + [x] [oCItem](#oCItem)
     + [x] [oCMOB](#oCMOB)
         + [x] [oCMobInter](#oCMobInter)
             + [x] [oCMobBed](#oCMobBed)
-            + [ ] [oCMobFire](#oCMobFire)
+            + [x] [oCMobFire](#oCMobFire)
             + [ ] [oCMobLadder](#oCMobLadder)
             + [x] [oCMobSwitch](#oCMobSwitch)
             + [ ] [oCMobWheel](#oCMobWheel)
@@ -30,22 +31,33 @@
         + [x] [oCTriggerScript](#oCTriggerScript)
         + [x] [zCTriggerList](#zCTriggerList)
         + [x] [oCTriggerChangeLevel](#oCTriggerChangeLevel)
-        + [ ] [zCTriggerWorldStart](#zCTriggerWorldStart)
+        + [x] [zCTriggerWorldStart](#zCTriggerWorldStart)
     + [x] [zCMessageFilter](#zCMessageFilter)
     + [x] [zCTouchDamage](#zCTouchDamage)
         + [x] [oCTouchDamage](#oCTouchDamage)
-    + [ ] [zCTriggerUntouch](#zCTriggerUntouch)
+    + [x] [zCTriggerUntouch](#zCTriggerUntouch)
     + [ ] [zCCSCamera](#zCCSCamera)
     + [ ] [zCEarthquake](#zCEarthquake)
 
 #### zCVob
 ```c++
 struct zCVob {
+    string presetName;
+    bBox   bbox3DWS;
+    zMat3  trafoOSToWSRot;
+    zVec3  trafoOSToWSPos;
     string vobName;
     string visual;
     bool   showVisual;
     enum   visualCamAlign;
+    #if GOTHIC1  
+    bool  cdStatic;
+    bool  cdDyn;
+    bool  staticVob;
+    enum  dynamicShadow;
+    #endif
     enum   visualAniMode;
+    #if GOTHIC2  
     float  visualAniModeStrength;
     float  vobFarClipZScale;
     bool   cdStatic;
@@ -54,6 +66,7 @@ struct zCVob {
     bool   dynamicShadow;
     float  zBias;
     bool   isAmbient;
+    #endif
     };
 ```
 #### zCVobLevelCompo
@@ -91,6 +104,7 @@ struct oCMobInter : oCMOB {
     string useWithItem;
     string conditionFunc;
     string onStateFunc;
+    bool   rewind;
     };
 ```
 
@@ -128,35 +142,58 @@ struct oCMobWheel : oCMobInter {};
 #### oCMobDoor
 ```c++
 struct oCMobDoor : oCMobInter {
-    // Not parsed yet
+    bool locked;
+    string keyInstance;
+    string pickLockStr;
     };
 ```
 
 #### zCPFXControler
 ```c++
 struct zCPFXControler : zCVob {
-    // Not parsed yet
+    string pfxName;
+    bool   killVobWhenDone;
+    bool   pfxStartOn;
     };
 ```
 
 #### zCVobAnimate
 ```c++
 struct zCVobAnimate : zCVob {
-    // Not parsed yet
+    bool startOn;
     };
 ```
 
 #### zCVobLensFlare
 ```c++
 struct zCVobLensFlare : zCVob {
-    // Not parsed yet
+    string lensflareFX;
     };
 ```
 
 #### zCVobLight
 ```c++
 struct zCVobLight : zCVob {
-    // Not parsed yet
+    string lightPresetInUse;
+    enum   lightType;
+    float  range;
+    color  color;
+    float  spotConeAngle;
+    bool   lightStatic;
+    enum   lightQuality;
+    string lensflareFX;
+#if (lightStatic == true)
+       bool   turnedOn;
+       string rangeAniScale;
+       float  rangeAniFPS;
+       bool   rangeAniSmooth;
+       string colorAniList;
+       float  colorAniFPS;
+       bool   colorAniSmooth;
+#  if GOTHIC2
+       bool   canMove;
+#  endif
+#endif
     };
 ```
 
@@ -174,7 +211,7 @@ struct zCVobStartpoint : zCVob {};
 ```c++
 struct zCVobSound : zCVob {
     float  sndVolume;
-    enum   sndType;
+    enum   sndMode;
     float  sndRandDelay;
     float  sndRandDelayVar;
     bool   sndStartOn;
@@ -216,29 +253,32 @@ struct oCZoneMusicDefault : oCZoneMusic {};
 #### zCZoneZFog
 ```c++
 struct zCZoneZFog : zCVob {
-    // Not parsed yet
+    float fogRangeCenter;
+    float innerRangePerc;
+    color fogColor;
+#if GOTHIC2
+    bool fadeOutSky;
+    bool overrideColor;
+#endif
     };
 ```
 
 #### zCZoneZFogDefault
 ```c++
-struct zCZoneZFogDefault : zCZoneZFog {
-    // Not parsed yet
-    };
+struct zCZoneZFogDefault : zCZoneZFog {};
 ```
 
 #### zCZoneVobFarPlane
 ```c++
 struct zCZoneVobFarPlane : zCVob {
-    // Not parsed yet
+    float vobFarPlaneZ;
+    float innerRangePerc;
     };
 ```
 
 #### zCZoneVobFarPlane
 ```c++
-struct zCZoneVobFarPlaneDefault : zCZoneVobFarPlane {
-    // Not parsed yet
-    };
+struct zCZoneVobFarPlaneDefault : zCZoneVobFarPlane {};
 ```
 
 #### zCCodeMaster
@@ -248,8 +288,8 @@ struct zCCodeMaster : zCVob {
     string   triggerTarget;
     bool     orderRelevant;
     bool     firstFalseIsFailure;
-    bool     untriggeredCancels;
     string   triggerTargetFailure;
+    bool     untriggeredCancels;
     string[] slaveVobName;
     };
 ```
@@ -268,6 +308,11 @@ struct zCTrigger : zCVob {
     };
 ```
 
+#### oCCSTrigger
+```c++
+using oCCSTrigger = zCTrigger;
+```
+
 #### zCMover
 ```c++
 struct zKeyFrame final {
@@ -281,13 +326,16 @@ struct zCMover : zCTrigger {
     float       stayOpenTimeSec;
     bool        moverLocked;
     bool        autoLinkEnabled;
-#ifdef GOTHIC2
+#if GOTHIC2
     bool        autoRotate;
 #endif    
+    uint16_t    numKeyframes;
+#if numKeyframes>0
     float       moveSpeed;
     enum        posLerpType;
     enum        speedType;
     zKeyFrame[] keyframes;
+#endif
     string      sfxOpenStart;
     string      sfxOpenEnd;
     string      sfxMoving;
@@ -298,7 +346,19 @@ struct zCMover : zCTrigger {
     string      sfxUseLocked;
     };
 ```
-
+#### zCMoverControler
+```c++
+struct zCMoverControler : zCVob {
+    string triggerTarget;
+#if GOTHIC1
+   enum moverMessage;
+#else
+   byte moverMessage;
+#endif
+    int gotoFixedKey;
+    };
+```
+    
 #### oCTriggerScript
 ```c++
 struct oCTriggerScript : zCTrigger {
@@ -309,14 +369,14 @@ struct oCTriggerScript : zCTrigger {
 #### zCTriggerList
 ```c++
 struct zCTriggerList::Entry final {
-#ifdef GOTHIC2
+#if GOTHIC2
     string triggerTarget{id};
 #else
     string slaveVobName{id};
 #endif
     float  fireDelay{id};
     };
-// Fire delay is not implemented 
+
 struct zCTriggerList : zCTrigger {
     int32   listProcess;
     Entry[] list;
@@ -334,55 +394,95 @@ struct oCTriggerChangeLevel : zCTrigger {
 #### zCTriggerWorldStart
 ```c++
 struct zCTriggerWorldStart : zCTrigger {
-    // Not parsed
+    string triggerTarget;
+    bool   fireOnlyFirstTime;
     };
 ```
 
 #### zCMessageFilter
 ```c++
 struct zCMessageFilter : zCVob {
-    // Not parsed
+    string triggerTarget;
+    enum   onTrigger;
+    enum   onUntrigger;
     };
 ```
 
 #### zCTouchDamage
 ```c++
 struct zCTouchDamage : zCVob {
-    // Not parsed
+    float damage;
+    bool  Barrier;
+    bool  Blunt;
+    bool  Edge;
+    bool  Fire;
+    bool  Fly;
+    bool  Magic;
+    bool  Point;
+    bool  Fall;
+    float damageRepeatDelaySec;
+    float damageVolDownScale;
+    enum  damageCollType;
     };
 ```
 
 #### oCTouchDamage
 ```c++
-struct oCTouchDamage : zCTouchDamage {
-    // Not parsed
-    };
+struct oCTouchDamage : zCTouchDamage {};
 ```
 
 #### zCTriggerUntouch
 ```c++
 struct zCTriggerUntouch : zCVob {
-    // Not parsed
+    string triggerTarget;
     };
 ```
 
 #### zCCSCamera
 ```c++
+struct zCCamTrj_KeyFrame : zCVob {
+    float time;
+    float angleRollDeg
+    float camFOVScale
+    enum  motionType
+    enum  motionTypeFOV
+    enum  motionTypeRoll
+    enum  motionTypeTimeScale
+    float tension
+    float bias
+    float continuity
+    float timeScale
+    bool  timeIsFixed
+    zMAT4 originalPose;
+    };
+    
 struct zCCSCamera : zCVob {
-    // Not parsed
+    zCCamTrj_KeyFrame[] frames = this->zCVob::childVobs;
+    enum   camTrjFOR;
+    enum   targetTrjFOR;
+    enum   loopMode;
+    enum   splLerpMode;
+    bool   ignoreFORVobRotCam;
+    bool   ignoreFORVobRotTarget;
+    bool   adaptToSurroundings;
+    bool   easeToFirstKey;
+    bool   easeFromLastKey;
+    float  totalTime;
+    string autoCamFocusVobName;
+    bool   autoCamPlayerMovable;
+    bool   autoCamUntriggerOnLastKey;
+    float  autoCamUntriggerOnLastKeyDelay;
+    int    numPos;
+    int    numTargets;
     };
 ```
 
 #### zCEarthquake
 ```c++
 struct zCEarthquake : zCVob {
-    // Not parsed
+    float radius;
+    float timeSec;
+    zVEC3 amplitudeCM;
     };
 ```
-
-
-
-
-
-
 
